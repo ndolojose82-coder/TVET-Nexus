@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Cheat Sheet | TVET Nexus</title>
+    <meta name="description" content="JavaScript cheat sheet for TVET ICT students: variables, conditions, loops, functions, arrays, objects, the DOM and events.">
+     <link rel="stylesheet" href="js.css">
+</head>
+<body>
+
+<nav>
+    <a class="brand" href="index.html">TVET Nexus</a>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cheat.html">All Cheat Sheets</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<main class="wide">
+    <div class="sheet" id="js" style="border-top:none;margin-top:0">
+                <h1>JavaScript Cheat Sheet</h1>
+                <p>A quick reference for JavaScript, the language that makes web pages interactive.</p>
+
+                <h3>Adding JavaScript to a page</h3>
+        <pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;   &lt;!-- external file (best) --&gt;
+
+        &lt;script&gt;
+            console.log("Hello");               // inline
+        &lt;/script&gt;</code></pre>
+
+        <p><code>defer</code> runs the file after the page has loaded. Open the browser console with <kbd>F12</kbd> to see <code>console.log</code> output and errors.</p>
+
+        <h3>Variables</h3>
+            <pre><code>const pi = 3.14;        // cannot be reassigned (use by default)
+            let score = 0;          // can be reassigned
+            score = score + 10;
+            var old = "avoid";      // old style, avoid in new code
+
+            // A name starts with a letter, _ or $ and is case-sensitive</code></pre>
+
+        <h3>Data types</h3>
+        <div class="table-wrap">
+            <table>
+            <tr><th>Type</th><th>Example</th></tr>
+            <tr><td>String</td><td><code>"Amina"</code>, <code>'Amina'</code>, <code>`Hi ${name}`</code></td></tr>
+            <tr><td>Number</td><td><code>42</code>, <code>3.14</code></td></tr>
+            <tr><td>Boolean</td><td><code>true</code>, <code>false</code></td></tr>
+            <tr><td>Array</td><td><code>[1, 2, 3]</code></td></tr>
+            <tr><td>Object</td><td><code>{ name: "Amina", age: 20 }</code></td></tr>
+            <tr><td>null / undefined</td><td>Empty on purpose / no value assigned yet</td></tr>
+        </table>
+    </div>
+                <pre><code>typeof "hi"        // "string"
+                typeof 5           // "number"
+                Number("12")       // 12
+                String(12)         // "12"
+                parseInt("42px")   // 42
+                parseFloat("3.5")  // 3.5</code></pre>
+
+        <h3>Operators</h3>
+                <div class="table-wrap"><table>
+                    <tr><th>Group</th><th>Operators</th></tr>
+                    <tr><td>Arithmetic</td><td><code>+ - * / % **</code> (% remainder, ** power)</td></tr>
+                    <tr><td>Assignment</td><td><code>= += -= *= /=</code></td></tr>
+                    <tr><td>Increment</td><td><code>++ --</code></td></tr>
+                    <tr><td>Comparison</td><td><code>===</code> (equal, same type) <code>!==</code> <code>&lt; &gt; &lt;= &gt;=</code></td></tr>
+                    <tr><td>Logical</td><td><code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not)</td></tr>
+                </table></div>
+                <p>Use <code>===</code>, not <code>==</code>. The loose <code>==</code> converts types, so <code>"5" == 5</code> is true but <code>"5" === 5</code> is false.</p>
+
+        <h3>Conditions</h3>
+                <pre><code>if (marks &gt;= 70) {
+                    console.log("Distinction");
+                } else if (marks &gt;= 50) {
+                    console.log("Pass");
+                } else {
+                    console.log("Fail");
+                }
+
+                const result = marks &gt;= 50 ? "Pass" : "Fail";   // ternary
+
+                switch (day) {
+                    case "Sat":
+                    case "Sun":
+                        console.log("Weekend");
+                        break;
+                    default:
+                        console.log("Weekday");
+                }</code></pre>
+
+        <h3>Loops</h3>
+                <pre><code>for (let i = 1; i &lt;= 5; i++) { console.log(i); }
+
+                let n = 3;
+                while (n &gt; 0) { n--; }
+
+                for (const item of ["a", "b"]) { console.log(item); }      // array values
+                for (const key in { x: 1, y: 2 }) { console.log(key); }    // object keys
+
+                // break stops the loop, continue skips to the next round</code></pre>
+
+        <h3>Functions</h3>
+            <pre><code>function add(a, b) {
+                return a + b;
+            }
+
+            const multiply = (a, b) =&gt; a * b;       // arrow function
+
+            function greet(name = "friend") {        // default value
+                return `Hello, ${name}`;
+            }
+
+            add(2, 3);        // 5
+            greet();          // "Hello, friend"</code></pre>
+
+        <h3>Strings</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Code</th><th>Result</th></tr>
+            <tr><td><code>"hello".length</code></td><td>5</td></tr>
+            <tr><td><code>"hello".toUpperCase()</code></td><td>"HELLO"</td></tr>
+            <tr><td><code>"  hi  ".trim()</code></td><td>"hi"</td></tr>
+            <tr><td><code>"hello".slice(1, 3)</code></td><td>"el"</td></tr>
+            <tr><td><code>"hello".indexOf("l")</code></td><td>2 (or -1 if not found)</td></tr>
+            <tr><td><code>"hello".includes("ell")</code></td><td>true</td></tr>
+            <tr><td><code>"a,b,c".split(",")</code></td><td>["a", "b", "c"]</td></tr>
+            <tr><td><code>"hello".replace("l", "L")</code></td><td>"heLlo" (first match only)</td></tr>
+        </table></div>
+
+        <h3>Arrays</h3>
+            <pre><code>const fruits = ["mango", "banana"];
+
+            fruits[0];                  // "mango" (first item, index starts at 0)
+            fruits.length;              // 2
+            fruits.push("pawpaw");      // add to the end
+            fruits.pop();               // remove from the end
+            fruits.unshift("apple");    // add to the start
+            fruits.shift();             // remove from the start
+            fruits.includes("mango");   // true
+            fruits.indexOf("banana");   // 1
+
+            const nums = [1, 2, 3, 4];
+            nums.map(n =&gt; n * 2);               // [2, 4, 6, 8]  new array
+            nums.filter(n =&gt; n % 2 === 0);      // [2, 4]        keep matches
+            nums.find(n =&gt; n &gt; 2);               // 3             first match
+            nums.reduce((sum, n) =&gt; sum + n, 0); // 10            combine to one value
+            nums.forEach(n =&gt; console.log(n));   // run code for each item</code></pre>
+
+        <h3>Objects and JSON</h3>
+                <pre><code>const student = { name: "Amina", age: 20, course: "ICT" };
+
+                student.name;              // "Amina"
+                student["age"];            // 20
+                student.age = 21;          // change
+                student.phone = "0700";    // add
+                delete student.course;     // remove
+
+                const json = JSON.stringify(student);   // object to text
+                const back = JSON.parse(json);          // text to object</code></pre>
+
+        <h3>Math and dates</h3>
+        <div class="table-wrap">
+            <table>
+            <tr><th>Code</th><th>Gives</th></tr>
+            <tr><td><code>Math.round(4.6)</code></td><td>5</td></tr>
+            <tr><td><code>Math.floor(4.9)</code> / <code>Math.ceil(4.1)</code></td><td>4 / 5</td></tr>
+            <tr><td><code>Math.max(3, 9, 5)</code> / <code>Math.min(...)</code></td><td>9 / smallest</td></tr>
+            <tr><td><code>Math.random()</code></td><td>Number from 0 up to (not including) 1</td></tr>
+            <tr><td><code>Math.floor(Math.random() * 10) + 1</code></td><td>Random whole number 1 to 10</td></tr>
+            <tr><td><code>new Date()</code></td><td>Current date and time</td></tr>
+        </table>
+    </div>
+
+        <h3>The DOM: changing the page</h3>
+                <pre><code>const title = document.getElementById("title");
+                const items = document.querySelectorAll(".item");   // all matches
+                const first = document.querySelector("p");          // first match
+
+                title.textContent = "New text";        // change text (safe)
+                title.style.color = "red";             // change style
+                title.classList.add("active");         // add a CSS class
+                title.classList.toggle("hidden");      // add or remove
+                title.setAttribute("title", "Tip");
+
+                const li = document.createElement("li");
+                li.textContent = "New item";
+                document.querySelector("ul").appendChild(li);</code></pre>
+
+        <p>Prefer <code>textContent</code> over <code>innerHTML</code> when showing text typed by users. <code>innerHTML</code> can run harmful code.</p>
+
+        <h3>Events</h3>
+            <pre><code>const btn = document.getElementById("save");
+
+            btn.addEventListener("click", function () {
+                alert("Saved!");
+            });
+
+            form.addEventListener("submit", (e) =&gt; {
+                e.preventDefault();                 // stop the page reloading
+                console.log(input.value);
+            });
+
+            input.addEventListener("input", () =&gt; { /* runs on every keystroke */ });</code></pre>
+          <p>Common events: <code>click</code>, <code>submit</code>, <code>input</code>, <code>change</code>, <code>keydown</code>, <code>mouseover</code>, <code>load</code>.</p>
+
+        <h3>Timers and storage</h3>
+                <pre><code>setTimeout(() =&gt; console.log("later"), 2000);    // once after 2 seconds
+                const id = setInterval(tick, 1000);               // repeat every second
+                clearInterval(id);                                // stop it
+
+                localStorage.setItem("name", "Amina");            // save in the browser
+                localStorage.getItem("name");                     // "Amina"
+                localStorage.removeItem("name");</code></pre>
+
+        <h3>Popups and errors</h3>
+                <pre><code>alert("Message");
+                const ok = confirm("Are you sure?");        // true or false
+                const name = prompt("Your name?");          // text or null
+
+                try {
+                    JSON.parse("not json");
+                } catch (error) {
+                    console.log("Problem:", error.message);
+                }</code></pre>
+
+
+
+        <h3>Common mistakes</h3>
+        <ul>
+            <li>Using <code>=</code> (assign) instead of <code>===</code> (compare) in an <code>if</code>.</li>
+            <li>Running the script before the page loads, so <code>getElementById</code> returns <code>null</code>. Use <code>defer</code> or put the script at the end of the body.</li>
+            <li>Forgetting that array positions start at 0.</li>
+            <li>Misspelling names. JavaScript is case-sensitive: <code>myName</code> and <code>myname</code> are different.</li>
+            <li>Using <code>.value</code> on an input and expecting a number. It is always text, so use <code>Number(input.value)</code>.</li>
+            <li>Reassigning a <code>const</code> variable, which causes an error.</li>
+            <li>Forgetting <code>e.preventDefault()</code> in a form handler, so the page reloads.</li>
+        </ul>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 TVET Nexus . All rights reserved.</p>
+    <a href="index.html">Home</a>
+    <a href="cheat.html">All Cheat Sheets</a>
+    <a href="privacy.html">privacy Policy</a>
+    <a href="contact.html">Contact</a>
+</footer>
+
+</body>
+</html>

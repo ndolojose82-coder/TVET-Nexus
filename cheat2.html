@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Cheat Sheet | TVET Nexus</title>
+    <meta name="description" content="HTML cheat sheet for TVET ICT students: page structure, tags, links, images, lists, tables, forms and semantic layout.">
+    <link rel="stylesheet" href="cheat2.css">
+</head>
+<body>
+
+<nav>
+    <a class="brand" href="index.html">TVET Nexus</a>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cheat.html">All Cheat Sheets</a></li>
+        <li><a href="contact.html">contact</a></li>
+        <li><a href="about.html">About us</a></li>
+    </ul>
+</nav>
+
+<main class="wide">
+    <div class="sheet" id="html" style="border-top:none;margin-top:0">
+        <h1>HTML Cheat Sheet</h1>
+        <p>A quick reference for HTML, the language that gives a web page its structure.</p>
+
+        <h3>Basic page structure</h3>
+
+
+<pre><code>&lt;!DOCTYPE html&gt;
+        &lt;html lang="en"&gt;
+        &lt;head&gt;
+            &lt;meta charset="UTF-8"&gt;
+            &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+            &lt;title&gt;My Page&lt;/title&gt;
+            &lt;link rel="stylesheet" href="style.css"&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+            &lt;h1&gt;Hello, world&lt;/h1&gt;
+            &lt;script src="app.js"&gt;&lt;/script&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;</code></pre>
+                <p>The <code>&lt;head&gt;</code> holds information about the page (title, links to files). The <code>&lt;body&gt;</code> holds what visitors see.</p>
+
+        <h3>Text elements</h3>
+        <div class="table-wrap">
+            <table>
+            <tr><th>Tag</th><th>Use</th></tr>
+            <tr><td><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></td><td>Headings. Use one <code>&lt;h1&gt;</code> per page, then smaller ones in order</td></tr>
+            <tr><td><code>&lt;p&gt;</code></td><td>Paragraph</td></tr>
+            <tr><td><code>&lt;br&gt;</code></td><td>Line break (no closing tag)</td></tr>
+            <tr><td><code>&lt;hr&gt;</code></td><td>Horizontal line (no closing tag)</td></tr>
+            <tr><td><code>&lt;strong&gt;</code> / <code>&lt;b&gt;</code></td><td>Bold. <code>strong</code> also means important</td></tr>
+            <tr><td><code>&lt;em&gt;</code> / <code>&lt;i&gt;</code></td><td>Italic. <code>em</code> also means emphasis</td></tr>
+            <tr><td><code>&lt;u&gt;</code></td><td>Underline</td></tr>
+            <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted text</td></tr>
+            <tr><td><code>&lt;sub&gt;</code> / <code>&lt;sup&gt;</code></td><td>Subscript / superscript</td></tr>
+            <tr><td><code>&lt;blockquote&gt;</code></td><td>Long quotation</td></tr>
+            <tr><td><code>&lt;pre&gt;</code> / <code>&lt;code&gt;</code></td><td>Preformatted text / computer code</td></tr>
+            <tr><td><code>&lt;span&gt;</code></td><td>Inline container with no meaning, used for styling</td></tr>
+            <tr><td><code>&lt;div&gt;</code></td><td>Block container with no meaning, used for layout</td></tr>
+        </table>
+    </div>
+
+  <h3>Links, images and media</h3>
+        <pre><code>&lt;a href="about.html"&gt;Another page&lt;/a&gt;
+        &lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Open in a new tab&lt;/a&gt;
+        &lt;a href="#contact"&gt;Jump to the element with id="contact"&lt;/a&gt;
+        &lt;a href="mailto:name@example.com"&gt;Send email&lt;/a&gt;
+        &lt;a href="tel:+254700000000"&gt;Call us&lt;/a&gt;
+
+        &lt;img src="photos/logo.png" alt="Company logo" width="200"&gt;
+
+        &lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;
+        &lt;video src="lesson.mp4" controls width="400"&gt;&lt;/video&gt;</code></pre>
+
+
+        <ul>
+            <li><code>alt</code> describes the image for screen readers and shows if the image fails to load.</li>
+            <li>An absolute link has the full address (<code>https://...</code>). A relative link points to a file in your own site (<code>photos/logo.png</code>).</li>
+        </ul>
+
+    <h3>Lists</h3>
+        <pre><code>&lt;ul&gt;                      &lt;!-- unordered: bullets --&gt;
+            &lt;li&gt;Keyboard&lt;/li&gt;
+            &lt;li&gt;Mouse&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;ol type="1"&gt;               &lt;!-- ordered: numbers --&gt;
+            &lt;li&gt;Plan&lt;/li&gt;
+            &lt;li&gt;Build&lt;/li&gt;
+        &lt;/ol&gt;
+
+        &lt;dl&gt;                      &lt;!-- description list --&gt;
+            &lt;dt&gt;HTML&lt;/dt&gt;
+            &lt;dd&gt;Structure of a web page&lt;/dd&gt;
+        &lt;/dl&gt;</code></pre>
+
+
+
+    <h3>Tables</h3>
+        <pre><code>&lt;table border="1"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;&lt;td&gt;Amina&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td colspan="2"&gt;This cell spans 2 columns&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;</code></pre>
+                <p><code>tr</code> = row, <code>th</code> = heading cell, <code>td</code> = data cell, <code>colspan</code> = merge columns, <code>rowspan</code> = merge rows.</p>
+
+ <h3>Forms</h3>
+        <pre><code>&lt;form action="/submit" method="post"&gt;
+            &lt;label for="name"&gt;Name&lt;/label&gt;
+            &lt;input type="text" id="name" name="name" required&gt;
+
+            &lt;label for="email"&gt;Email&lt;/label&gt;
+            &lt;input type="email" id="email" name="email"&gt;
+
+            &lt;input type="radio" name="level" value="1"&gt; Module 1
+            &lt;input type="radio" name="level" value="2"&gt; Module 2
+
+            &lt;input type="checkbox" name="agree"&gt; I agree
+
+            &lt;select name="course"&gt;
+                &lt;option value="ict"&gt;ICT&lt;/option&gt;
+                &lt;option value="eng"&gt;Engineering&lt;/option&gt;
+            &lt;/select&gt;
+
+            &lt;textarea name="message" rows="4"&gt;&lt;/textarea&gt;
+
+            &lt;button type="submit"&gt;Send&lt;/button&gt;
+
+        &lt;/form&gt;</code></pre>
+
+
+        <div class="table-wrap">
+            <table>
+            <tr><th>Input type</th><th>Gives</th></tr>
+            <tr><td><code>text</code>, <code>password</code></td><td>One line of text / hidden characters</td></tr>
+            <tr><td><code>email</code>, <code>number</code>, <code>tel</code>, <code>url</code></td><td>Input checked for that format</td></tr>
+            <tr><td><code>date</code>, <code>time</code></td><td>Date or time picker</td></tr>
+            <tr><td><code>radio</code></td><td>Choose one option (same <code>name</code> groups them)</td></tr>
+            <tr><td><code>checkbox</code></td><td>Tick any number of options</td></tr>
+            <tr><td><code>file</code></td><td>Upload a file</td></tr>
+            <tr><td><code>submit</code>, <code>reset</code></td><td>Send the form / clear it</td></tr>
+        </table>
+    </div>
+        <p>Useful attributes: <code>required</code>, <code>placeholder</code>, <code>value</code>, <code>maxlength</code>, <code>disabled</code>, <code>readonly</code>. Use <code>method="get"</code> to put data in the URL, and <code>method="post"</code> to send it in the request body.</p>
+
+  <h3>Semantic layout tags</h3>
+        <pre><code>&lt;header&gt;   top of the page or section (logo, title)
+        &lt;nav&gt;      main navigation links
+        &lt;main&gt;     the main content (one per page)
+        &lt;section&gt;  a group of related content
+        &lt;article&gt;  a self-contained piece, such as a news post
+        &lt;aside&gt;    side content such as a sidebar
+        &lt;footer&gt;   bottom of the page or section</code></pre>
+        <p>Semantic tags help search engines and screen readers understand your page better than a pile of <code>&lt;div&gt;</code> tags.</p>
+<h3>Global attributes (work on almost every tag)</h3>
+
+        <div class="table-wrap"><table>
+            <tr><th>Attribute</th><th>Use</th></tr>
+            <tr><td><code>id</code></td><td>A unique name for one element (for CSS, JavaScript and links)</td></tr>
+            <tr><td><code>class</code></td><td>A group name that many elements can share</td></tr>
+            <tr><td><code>style</code></td><td>Inline CSS, for example <code>style="color:red"</code></td></tr>
+            <tr><td><code>title</code></td><td>Tooltip text shown on hover</td></tr>
+            <tr><td><code>hidden</code></td><td>Hides the element</td></tr>
+            <tr><td><code>lang</code></td><td>Language of the content</td></tr>
+        </table></div>
+
+        <h3>Comments and special characters</h3>
+                <pre><code>&lt;!-- This is a comment and is not shown --&gt;
+
+                &amp;lt;   shows &lt;        &amp;gt;   shows &gt;
+                &amp;amp;  shows &amp;        &amp;copy; shows &copy;
+                &amp;nbsp; non-breaking space</code></pre>
+
+        <h3>Common mistakes</h3>
+        <ul>
+            <li>Not closing tags, or closing them in the wrong order. Tags must nest: <code>&lt;p&gt;&lt;b&gt;text&lt;/b&gt;&lt;/p&gt;</code>.</li>
+            <li>Leaving out <code>alt</code> on images.</li>
+            <li>Using <code>&lt;br&gt;</code> for spacing instead of CSS margins.</li>
+            <li>Using the same <code>id</code> on more than one element.</li>
+            <li>Putting a link or a button inside another link or button.</li>
+            <li>Using spaces or capitals in file names (<code>My Photo.PNG</code>). Use <code>my-photo.png</code>.</li>
+            <li>Starting a path with <code>/</code> on a site hosted in a sub-folder, such as GitHub Pages. Use <code>photos/logo.png</code>.</li>
+        </ul>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 TVET Nexus. All rights reserved.</p>
+    <a href="index.html">Home</a>
+    <a href="cheat.html">All Cheat Sheets</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>

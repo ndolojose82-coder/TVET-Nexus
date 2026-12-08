@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Cheat Sheet | TVET Nexus</title>
+    <meta name="description" content="CSS cheat sheet for TVET ICT students: selectors, colours, the box model, flexbox, grid, transitions and media queries.">
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+<nav>
+    <a class="brand" href="index.html">TVET Nexus</a>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cheat.html">All Cheat Sheets</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+    </ul>
+</nav>
+
+<main class="wide">
+    <div class="sheet" id="css" style="border-top:none;margin-top:0">
+        <h1>CSS Cheat Sheet</h1>
+        <p>A quick reference for CSS, the language that styles and lays out a web page.</p>
+
+        <h3>Adding CSS to a page</h3>
+            <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;     &lt;!-- external file (best) --&gt;
+
+            &lt;style&gt;
+                p { color: blue; }                        /* internal, inside the head */
+            &lt;/style&gt;
+
+            &lt;p style="color: blue;"&gt;Inline&lt;/p&gt;             &lt;!-- inline, use sparingly --&gt;</code></pre>
+
+        <h3>Syntax</h3>
+        <pre><code>selector {
+            property: value;
+            property: value;
+            }
+
+/* This is a comment */</code></pre>
+
+        <h3>Selectors</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Selector</th><th>Selects</th></tr>
+            <tr><td><code>p</code></td><td>Every <code>&lt;p&gt;</code> element</td></tr>
+            <tr><td><code>.card</code></td><td>Elements with <code>class="card"</code></td></tr>
+            <tr><td><code>#header</code></td><td>The element with <code>id="header"</code></td></tr>
+            <tr><td><code>*</code></td><td>Every element</td></tr>
+            <tr><td><code>h1, h2, h3</code></td><td>All of them (group)</td></tr>
+            <tr><td><code>nav a</code></td><td>Any link inside a nav (descendant)</td></tr>
+            <tr><td><code>ul &gt; li</code></td><td>Only direct children</td></tr>
+            <tr><td><code>h2 + p</code></td><td>A paragraph straight after an h2</td></tr>
+            <tr><td><code>input[type="text"]</code></td><td>Elements with that attribute value</td></tr>
+            <tr><td><code>p.note</code></td><td>A <code>&lt;p&gt;</code> that also has class <code>note</code></td></tr>
+        </table>
+    </div>
+        <p><strong>Specificity</strong> decides which rule wins when two clash: inline style, then <code>#id</code>, then <code>.class</code>, then element. If the specificity is equal, the rule written last wins. Avoid <code>!important</code>.</p>
+
+        <h3>Colours</h3>
+            <pre><code>color: red;                     /* name */
+            color: #1d4ed8;                 /* hex */
+            color: rgb(29, 78, 216);        /* red, green, blue (0-255) */
+            color: rgba(0, 0, 0, 0.5);      /* with transparency (0 to 1) */
+            color: hsl(220, 76%, 48%);      /* hue, saturation, lightness */</code></pre>
+
+        <h3>Units</h3>
+        <div class="table-wrap">
+            <table>
+            <tr><th>Unit</th><th>Meaning</th></tr>
+            <tr><td><code>px</code></td><td>Pixels (fixed size)</td></tr>
+            <tr><td><code>%</code></td><td>Percentage of the parent</td></tr>
+            <tr><td><code>em</code></td><td>Relative to the parent's font size</td></tr>
+            <tr><td><code>rem</code></td><td>Relative to the page's root font size (usually 16px)</td></tr>
+            <tr><td><code>vw</code> / <code>vh</code></td><td>1% of the screen width / height</td></tr>
+        </table>
+    </div>
+
+        <h3>Text and fonts</h3>
+            <pre><code>p {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 1rem;
+                font-weight: 700;            /* bold */
+                font-style: italic;
+                color: #1e293b;
+                text-align: center;          /* left, right, center, justify */
+                text-decoration: underline;  /* none removes underline from links */
+                text-transform: uppercase;
+                line-height: 1.6;
+                letter-spacing: 1px;
+            }</code></pre>
+
+        <h3>The box model</h3>
+                <pre><code>.box {
+                    width: 300px;
+                    padding: 20px;               /* space inside, around the content */
+                    border: 2px solid #0b3d91;
+                    margin: 16px auto;           /* space outside; auto centres a block */
+                }
+
+                * { box-sizing: border-box; }   /* width includes padding and border */
+
+                /* Shorthand: top right bottom left (clockwise) */
+                margin: 10px 20px 10px 20px;
+                margin: 10px 20px;               /* top and bottom 10px, left and right 20px */</code></pre>
+                        <p>From the inside out: <strong>content</strong>, <strong>padding</strong>, <strong>border</strong>, <strong>margin</strong>.</p>
+
+    <h3>Backgrounds and borders</h3>
+        <pre><code>background-color: #f1f5f9;
+        background-image: url("photos/bg.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        border: 1px solid #ccc;
+        border-radius: 8px;              /* rounded corners; 50% makes a circle */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);   /* x, y, blur, colour */</code></pre>
+
+        <h3>Display and position</h3>
+        <div class="table-wrap"><table>
+            <tr><th>Display value</th><th>Behaviour</th></tr>
+            <tr><td><code>block</code></td><td>Starts on a new line and takes the full width (div, p, h1)</td></tr>
+            <tr><td><code>inline</code></td><td>Sits in the line of text; width and height are ignored (span, a)</td></tr>
+            <tr><td><code>inline-block</code></td><td>Sits in the line but accepts width, height and margins</td></tr>
+            <tr><td><code>none</code></td><td>Removes the element from the page</td></tr>
+            <tr><td><code>flex</code> / <code>grid</code></td><td>Layout modes, shown below</td></tr>
+        </table>
+    </div>
+        <div class="table-wrap"><table>
+            <tr><th>Position value</th><th>Behaviour</th></tr>
+            <tr><td><code>static</code></td><td>Default, normal flow</td></tr>
+            <tr><td><code>relative</code></td><td>Moves from its normal spot, and is the anchor for absolute children</td></tr>
+            <tr><td><code>absolute</code></td><td>Placed using <code>top / right / bottom / left</code> inside the nearest positioned parent</td></tr>
+            <tr><td><code>fixed</code></td><td>Stays in the same place on the screen when scrolling</td></tr>
+            <tr><td><code>sticky</code></td><td>Scrolls normally, then sticks at an edge</td></tr>
+        </table>
+    </div>
+        <p><code>z-index</code> sets which positioned element is on top. A higher number is in front.</p>
+
+        <h3>Flexbox (one-direction layout)</h3>
+                <pre><code>.row {
+                    display: flex;
+                    flex-direction: row;             /* or column */
+                    justify-content: space-between;  /* along the main axis */
+                    align-items: center;             /* across the main axis */
+                    flex-wrap: wrap;
+                    gap: 16px;
+                }
+
+        .row .item { flex: 1; }              /* items share the space equally */</code></pre>
+                <p><code>justify-content</code> values: <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code>.</p>
+
+        <h3>Grid (rows and columns)</h3>
+            <pre><code>.cards {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+                gap: 20px;
+            }
+
+            /* As many 250px+ columns as fit, shrinking on small screens */
+            .auto {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .wide { grid-column: 1 / -1; }               /* span the full row */</code></pre>
+        <p><code>fr</code> means a share of the free space. Use flexbox for a single row or column, and grid for rows and columns together.</p>
+
+        <h3>Pseudo-classes and pseudo-elements</h3>
+                    <pre><code>a:hover { color: red; }              /* mouse over */
+                    a:visited { color: purple; }
+                    input:focus { outline: 3px solid orange; }
+                    li:first-child { font-weight: 700; }
+                    li:nth-child(even) { background: #eee; }
+                    button:disabled { opacity: 0.5; }
+
+                    p::first-line { font-weight: 700; }
+                    .note::before { content: "Tip: "; }  /* adds text before the element */</code></pre>
+
+                <h3>Transitions and animation</h3>
+
+                    <pre><code>.btn {
+                        background: #0b3d91;
+                        transition: background 0.3s ease, transform 0.3s ease;
+                    }
+                    .btn:hover {
+                        background: #1d4ed8;
+                        transform: translateY(-4px);     /* also: scale(1.1), rotate(10deg) */
+                    }
+
+                    @keyframes fade-in {
+                        from { opacity: 0; }
+                        to   { opacity: 1; }
+                    }
+                    .box { animation: fade-in 1s ease-in; }</code></pre>
+
+                    <h3>Responsive design (media queries)</h3>
+            <pre><code>/* Add this to every page's head: */
+            /* &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; */
+
+            @media (max-width: 768px) {
+                .cards { grid-template-columns: 1fr; }   /* one column on phones */
+                nav ul { flex-direction: column; }
+            }</code></pre>
+        <p>A <strong>media query</strong> (<code>@media</code>) applies styles only when a condition is true, such as a screen width. Design for phones first, then use <code>@media (min-width: 768px)</code> to add changes for bigger screens. Use <code>max-width: 100%</code> on images so they never overflow.</p>
+
+        <h3>Variables</h3>
+
+        <pre><code>:root {
+            --blue: #0b3d91;
+            --gap: 16px;
+        }
+        .card {
+            border: 2px solid var(--blue);
+            padding: var(--gap);
+        }</code></pre>
+
+        <h3>Other useful properties</h3>
+        <div class="table-wrap">
+            <table>
+            <tr><th>Property</th><th>Use</th></tr>
+            <tr><td><code>opacity: 0.5</code></td><td>Transparency of the whole element</td></tr>
+            <tr><td><code>overflow: hidden / auto / scroll</code></td><td>What happens when content is too big for its box</td></tr>
+            <tr><td><code>cursor: pointer</code></td><td>Hand cursor over clickable things</td></tr>
+            <tr><td><code>list-style: none</code></td><td>Removes bullets from a list</td></tr>
+            <tr><td><code>max-width</code> / <code>min-height</code></td><td>Limits on size</td></tr>
+            <tr><td><code>object-fit: cover</code></td><td>Stops images stretching inside a fixed box</td></tr>
+            <tr><td><code>visibility: hidden</code></td><td>Hides the element but keeps its space</td></tr>
+        </table>
+    </div>
+
+        <h3>Common mistakes</h3>
+        <ul>
+            <li>Missing semicolon <code>;</code> after a declaration, or a missing closing brace <code>}</code>. This breaks every rule after it.</li>
+            <li>Misspelling a property or value. CSS ignores it silently, with no error message.</li>
+            <li>Using <code>.</code> for an id or <code>#</code> for a class. A class starts with <code>.</code> and an id starts with <code>#</code>.</li>
+            <li>Putting <code>margin-left</code> on every <code>a</code> tag. Selectors without a class affect the whole site.</li>
+            <li>Setting text and background to nearly the same colour, so the text cannot be read. Check the contrast.</li>
+            <li>Forgetting <code>box-sizing: border-box</code>, so padding makes boxes wider than expected.</li>
+            <li>Using <code>100vw</code> for width. It ignores the scrollbar and causes sideways scrolling. Use <code>100%</code>.</li>
+            <li>Not refreshing after a change. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> to bypass the cached file.</li>
+        </ul>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 TVET Nexus. All rights reserved.</p>
+    <a href="index.html">Home</a>
+    <a href="cheat.html">All Cheat Sheets</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

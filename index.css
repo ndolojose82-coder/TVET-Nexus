@@ -130,7 +130,7 @@ body{
     }
     .box1 p{
         font-size: 18px;
-        max-width: 250px;
+        max-width: 350px;
     }
     .box1 h1{
         font-size: clamp(30px,3vw,45px);

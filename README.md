@@ -8,6 +8,10 @@ TVET Nexus is a digital learning platform designed to support Technical and Voca
 
 [Visit TVET Nexus](https://tvet-nexus.vercel.app/)
 
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d0e30d03-935f-44fc-878a-123b475b4ac1" />
+
+
 ## 📖 About the Project
 
 TVET Nexus aims to make learning easier and more accessible for TVET students. The platform provides learning resources to help students improve their ICT knowledge, practise technical skills and prepare for examinations.
